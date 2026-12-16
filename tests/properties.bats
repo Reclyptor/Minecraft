@@ -63,14 +63,16 @@ teardown() { teardown_adapter; }
     [ "$(mc_parse_player_count '')" = 0 ]
 }
 
-@test "log lines become JOIN/LEAVE events; chat never does" {
+@test "log lines become JOIN/LEAVE events in both formats; chat and RCON never do" {
     run mc_parse_events < /tests/fixtures/latest.log
     [ "$status" -eq 0 ]
     [ "${lines[0]}" = "JOIN Alice" ]
     [ "${lines[1]}" = "JOIN Bob_Builder" ]
     [ "${lines[2]}" = "LEAVE Alice" ]
     [ "${lines[3]}" = "LEAVE Bob_Builder" ]
-    [ "${#lines[@]}" -eq 4 ]
+    [ "${lines[4]}" = "JOIN Carol" ]
+    [ "${lines[5]}" = "LEAVE Carol" ]
+    [ "${#lines[@]}" -eq 6 ]
 }
 
 @test "access lists go over RCON once per launch" {

@@ -90,13 +90,15 @@ mc_parse_player_count() {
     printf '%s' "${n:-0}"
 }
 
-# latest.log lines:
-#   [11:20:01] [Server thread/INFO]: Alice joined the game
+# latest.log lines. 26.x logs them as system chat; older versions, Paper and
+# Fabric may not, so that prefix is optional:
+#   [11:20:01] [Server thread/INFO]: System chat: Alice joined the game
 #   [11:25:00] [Server thread/INFO]: Alice left the game
 # Chat lines ("<Alice> Bob joined the game") never match: names cannot
-# contain '<' and the pattern anchors on the log prefix.
+# contain '<' and the pattern anchors on the log prefix. RCON output is also
+# system chat ("System chat: [Rcon: ...]") but is never a bare name.
 mc_parse_events() {
     sed -un \
-        -e 's/^\[[0-9:]*\] \[Server thread\/INFO\]: \([A-Za-z0-9_]\{1,16\}\) joined the game$/JOIN \1/p' \
-        -e 's/^\[[0-9:]*\] \[Server thread\/INFO\]: \([A-Za-z0-9_]\{1,16\}\) left the game$/LEAVE \1/p'
+        -e 's/^\[[0-9:]*\] \[Server thread\/INFO\]: \(System chat: \)\{0,1\}\([A-Za-z0-9_]\{1,16\}\) joined the game$/JOIN \2/p' \
+        -e 's/^\[[0-9:]*\] \[Server thread\/INFO\]: \(System chat: \)\{0,1\}\([A-Za-z0-9_]\{1,16\}\) left the game$/LEAVE \2/p'
 }

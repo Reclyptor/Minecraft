@@ -12,3 +12,9 @@
 [11:25:00] [Server thread/INFO]: Alice left the game
 [11:26:00] [Server thread/INFO]: Bob_Builder left the game
 [11:27:00] [Server thread/INFO]: There are 0 of a max of 20 players online:
+[11:30:00] [Server thread/INFO]: System chat: [Rcon: Automatic saving is now disabled]
+[11:31:00] [Server thread/INFO]: System chat: Carol joined the game
+[11:31:05] [Server thread/INFO]: <Carol> System chat: Mallory joined the game
+[11:31:10] [Server thread/INFO]: System chat: <Carol> Mallory joined the game
+[11:40:00] [Server thread/INFO]: Carol lost connection: Disconnected
+[11:40:00] [Server thread/INFO]: System chat: Carol left the game

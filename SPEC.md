@@ -66,7 +66,7 @@ start.
 | `game_shutdown` | RCON `stop`. |
 | `game_backup_begin` / `game_backup_end` | `save-off` + `save-all flush` / `save-on`. |
 | `game_backup_paths` | Existing `world*`, `server.properties`, `ops.json`, `whitelist.json`, `banned-*.json`, `usercache.json`. |
-| `game_events` | `logs/latest.log`: `<name> joined the game` / `<name> left the game`, anchored on the log prefix so chat never matches. |
+| `game_events` | `logs/latest.log`: `<name> joined the game` / `<name> left the game`, optionally prefixed `System chat: ` (how 26.x logs them), anchored on the log prefix and line end so chat and RCON output never match. |
 
 ## 5. Verification
 
